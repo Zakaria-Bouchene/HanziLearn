@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汉字 · HanziLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     TOP NAV
+═══════════════════════════════════════════════ -->
+<nav class="topnav">
+  <div class="topnav-brand" id="navBrand" title="Go Home">
+    <span class="brand-char">汉</span>
+    <span class="brand-text">HanziLearn</span>
+  </div>
+  <div class="topnav-actions">
+    <button class="nav-btn" id="navStats" title="Statistics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16V10M12 16V8M17 16V12"/></svg>
+      Stats
+    </button>
+    <button class="nav-btn" id="navBuilder" title="Collection Builder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      Builder
+    </button>
+    <button class="nav-btn icon-only" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     SCREENS CONTAINER
+═══════════════════════════════════════════════ -->
+<main class="app-container">
+
+  <!-- ─── HOME SCREEN ─────────────────────────── -->
+  <section class="screen" id="screenHome">
+    <div class="home-hero">
+      <div class="hero-chars" aria-hidden="true">
+        <span>学</span><span>习</span><span>汉</span><span>字</span>
+      </div>
+      <h1 class="hero-title">Learn Chinese Characters</h1>
+      <p class="hero-sub">Flashcards · Pinyin · Reading Practice</p>
+    </div>
+
+    <div class="home-options">
+      <!-- Upload option -->
+      <div class="option-card" id="uploadCard">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h2>Upload JSON</h2>
+        <p>Import your own vocabulary file</p>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept=".json" aria-label="Upload JSON file" />
+          <span>Drop a .json file here or click to browse</span>
+        </div>
+        <div class="upload-actions">
+          <button class="btn btn-ghost btn-sm" id="copyTemplate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy Template
+          </button>
+          <button class="btn btn-ghost btn-sm" id="downloadSample">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Sample
+          </button>
+        </div>
+        <div class="upload-error" id="uploadError" role="alert" aria-live="polite"></div>
+      </div>
+
+      <!-- Built-in option -->
+      <div class="option-card">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <h2>Built-in Collections</h2>
+        <p>Start with curated vocabulary sets</p>
+        <div class="collection-grid">
+          <button class="collection-btn" data-collection="hsk1">
+            <span class="coll-badge">HSK</span>
+            <span class="coll-name">Level 1</span>
+            <span class="coll-count">45 cards</span>
+          </button>
+          <button class="collection-btn" data-collection="hsk2">
+            <span class="coll-badge">HSK</span>
+            <span class="coll-name">Level 2</span>
+            <span class="coll-count">35 cards</span>
+          </button>
+          <button class="collection-btn" data-collection="daily">
+            <span class="coll-badge">日</span>
+            <span class="coll-name">Daily Chat</span>
+            <span class="coll-count">25 cards</span>
+          </button>
+          <button class="collection-btn" data-collection="travel">
+            <span class="coll-badge">旅</span>
+            <span class="coll-name">Travel</span>
+            <span class="coll-count">24 cards</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom collections -->
+      <div class="option-card" id="customCollectionsCard">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+        </div>
+        <h2>My Collections</h2>
+        <p>Collections you've created</p>
+        <div id="customCollectionsList" class="custom-collections-list">
+          <p class="empty-state">No custom collections yet.<br/>Use the Builder to create one.</p>
+        </div>
+      </div>
+
+      <!-- Difficult words -->
+      <div class="option-card difficult-card" id="difficultCard">
+        <div class="option-icon accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h2>Difficult Words</h2>
+        <p>Cards you've marked for extra review</p>
+        <div id="difficultCount" class="difficult-count">0 cards marked</div>
+        <button class="btn btn-accent btn-sm" id="studyDifficult" disabled>Study Difficult Words</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FLASHCARD SCREEN ─────────────────────── -->
+  <section class="screen hidden" id="screenFlashcard">
+    <div class="fc-header">
+      <button class="btn btn-ghost btn-sm" id="fcBack">← Back</button>
+      <div class="fc-title">
+        <span id="fcCollectionName">Collection</span>
+        <span class="fc-progress" id="fcProgress">1 / 10</span>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-ghost btn-sm toggle-btn" id="reverseMode" title="Reverse Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          Reverse
+        </button>
+        <button class="btn btn-ghost btn-sm" id="shuffleBtn" title="Shuffle cards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- The card -->
+    <div class="fc-stage">
+      <div class="flashcard" id="flashcard">
+        <div class="card-inner" id="cardInner">
+          <!-- Difficult marker -->
+          <button class="difficult-marker" id="difficultMarker" title="Mark as difficult" aria-label="Mark as difficult">★</button>
+
+          <!-- Step 1: Chinese -->
+          <div class="card-step" id="stepChinese">
+            <div class="card-char" id="cardChinese">你好</div>
+          </div>
+
+          <!-- Step 2: Pinyin appears -->
+          <div class="card-step hidden" id="stepPinyin">
+            <div class="card-char" id="cardChinese2">你好</div>
+            <div class="card-pinyin" id="cardPinyin">nǐ hǎo</div>
+          </div>
+
+          <!-- Step 3: Full reveal -->
+          <div class="card-step hidden" id="stepFull">
+            <div class="card-char card-char--sm" id="cardChinese3">你好</div>
+            <div class="card-pinyin" id="cardPinyin2">nǐ hǎo</div>
+            <div class="card-english" id="cardEnglish">hello</div>
+            <div class="card-category" id="cardCategory">greeting</div>
+          </div>
+
+          <!-- Self evaluation -->
+          <div class="eval-row hidden" id="evalRow">
+            <button class="eval-btn eval-again" data-rating="again">Again</button>
+            <button class="eval-btn eval-hard" data-rating="hard">Hard</button>
+            <button class="eval-btn eval-good" data-rating="good">Good</button>
+            <button class="eval-btn eval-easy" data-rating="easy">Easy</button>
+          </div>
+
+          <!-- Review stats mini -->
+          <div class="review-mini" id="reviewMini"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card action buttons -->
+    <div class="fc-actions">
+      <button class="btn btn-secondary" id="fcPrev">← Prev</button>
+      <button class="btn btn-primary" id="fcReveal">Show Pinyin</button>
+      <button class="btn btn-secondary" id="fcNext">Next →</button>
+    </div>
+
+    <!-- Card counter -->
+    <div class="fc-counter">
+      <span id="fcCounter">Card 1 of 10</span>
+    </div>
+  </section>
+
+  <!-- ─── READING PRACTICE SCREEN ─────────────── -->
+  <section class="screen hidden" id="screenReading">
+    <div class="fc-header">
+      <button class="btn btn-ghost btn-sm" id="readBack">← Back</button>
+      <div class="fc-title">
+        <span>Reading Practice</span>
+        <span class="fc-progress" id="readProgress">1 / 10</span>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="readProgressBar"></div>
+    </div>
+
+    <div class="read-stage">
+      <div class="read-card">
+        <div class="read-chinese" id="readChinese">你好，我叫小明。</div>
+        <div class="read-pinyin hidden" id="readPinyin">nǐ hǎo, wǒ jiào xiǎo míng.</div>
+        <div class="read-english hidden" id="readEnglish">Hello, my name is Xiao Ming.</div>
+      </div>
+    </div>
+
+    <div class="fc-actions">
+      <button class="btn btn-secondary" id="readShowPinyin">Show Pinyin</button>
+      <button class="btn btn-secondary" id="readShowTranslation">Show Translation</button>
+      <button class="btn btn-primary" id="readNext">Next →</button>
+    </div>
+  </section>
+
+  <!-- ─── COLLECTION BUILDER SCREEN ─────────────── -->
+  <section class="screen hidden" id="screenBuilder">
+    <div class="fc-header">
+      <button class="btn btn-ghost btn-sm" id="builderBack">← Back</button>
+      <h2 class="screen-title">Collection Builder</h2>
+      <button class="btn btn-accent btn-sm" id="newCollection">+ New Collection</button>
+    </div>
+
+    <div class="builder-layout">
+      <!-- Collections sidebar -->
+      <div class="builder-sidebar">
+        <h3>My Collections</h3>
+        <div id="builderCollectionList" class="builder-list"></div>
+      </div>
+
+      <!-- Card editor -->
+      <div class="builder-editor" id="builderEditor">
+        <div class="editor-empty" id="editorEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M12 5v14M5 12h14"/></svg>
+          <p>Select or create a collection to add cards</p>
+        </div>
+
+        <div class="editor-active hidden" id="editorActive">
+          <div class="editor-header">
+            <div class="editor-title-row">
+              <input type="text" id="collectionNameInput" class="collection-name-input" placeholder="Collection name" />
+              <button class="btn btn-danger btn-sm" id="deleteCollection">Delete</button>
+            </div>
+            <div class="editor-meta" id="editorMeta">0 cards</div>
+          </div>
+
+          <div class="card-form">
+            <h4>Add a Card</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Chinese *</label>
+                <input type="text" id="formChinese" placeholder="你好" class="form-input chinese-input" />
+              </div>
+              <div class="form-field">
+                <label>Pinyin *</label>
+                <input type="text" id="formPinyin" placeholder="nǐ hǎo" class="form-input" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>English *</label>
+                <input type="text" id="formEnglish" placeholder="hello" class="form-input" />
+              </div>
+              <div class="form-field">
+                <label>Category</label>
+                <input type="text" id="formCategory" placeholder="greeting" class="form-input" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Type</label>
+                <select id="formType" class="form-input">
+                  <option value="word">Word</option>
+                  <option value="sentence">Sentence</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="addCardBtn">Add Card</button>
+              <span class="form-feedback" id="formFeedback"></span>
+            </div>
+          </div>
+
+          <div class="card-list-section">
+            <div class="card-list-header">
+              <h4>Cards <span id="cardListCount">0</span></h4>
+              <button class="btn btn-accent btn-sm" id="studyThisCollection" disabled>Study This →</button>
+            </div>
+            <div id="cardList" class="card-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATISTICS SCREEN ─────────────────────── -->
+  <section class="screen hidden" id="screenStats">
+    <div class="fc-header">
+      <button class="btn btn-ghost btn-sm" id="statsBack">← Back</button>
+      <h2 class="screen-title">Statistics</h2>
+      <button class="btn btn-ghost btn-sm btn-danger-ghost" id="resetStats">Reset Stats</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Cards Studied</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value accent" id="statDifficult">0</div>
+        <div class="stat-label">Difficult Cards</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statReviews">0</div>
+        <div class="stat-label">Reviews Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+    </div>
+
+    <div class="stats-charts">
+      <div class="chart-card">
+        <h3>Review Ratings</h3>
+        <canvas id="ratingsChart" width="400" height="220"></canvas>
+        <div class="chart-legend">
+          <span class="legend-dot" style="background:#e05252"></span> Again
+          <span class="legend-dot" style="background:#e09052"></span> Hard
+          <span class="legend-dot" style="background:#52a8e0"></span> Good
+          <span class="legend-dot" style="background:#52c47a"></span> Easy
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Study Activity (Last 7 Days)</h3>
+        <canvas id="activityChart" width="400" height="220"></canvas>
+      </div>
+    </div>
+
+    <div class="ratings-breakdown">
+      <div class="rating-row">
+        <span class="rating-label again">Again</span>
+        <div class="rating-bar-wrap"><div class="rating-bar again" id="barAgain"></div></div>
+        <span class="rating-num" id="numAgain">0</span>
+      </div>
+      <div class="rating-row">
+        <span class="rating-label hard">Hard</span>
+        <div class="rating-bar-wrap"><div class="rating-bar hard" id="barHard"></div></div>
+        <span class="rating-num" id="numHard">0</span>
+      </div>
+      <div class="rating-row">
+        <span class="rating-label good">Good</span>
+        <div class="rating-bar-wrap"><div class="rating-bar good" id="barGood"></div></div>
+        <span class="rating-num" id="numGood">0</span>
+      </div>
+      <div class="rating-row">
+        <span class="rating-label easy">Easy</span>
+        <div class="rating-bar-wrap"><div class="rating-bar easy" id="barEasy"></div></div>
+        <span class="rating-num" id="numEasy">0</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── TOAST ─────────────────────────────────────── -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ─── MODAL ─────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modal">
+    <h3 id="modalTitle">Modal</h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-danger" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
